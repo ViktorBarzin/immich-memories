@@ -82,6 +82,9 @@ class ExifInfo(BaseModel):
     date_time_original: datetime | None = Field(default=None, alias="dateTimeOriginal")
     lens_model: str | None = Field(default=None, alias="lensModel")
     file_size_in_byte: int | None = Field(default=None, alias="fileSizeInByte")
+    # The owner's star rating: 1 to 5, -1 for a rejected picture, None when unrated.
+    # ExifResponseDto declares a minimum of 1, but Immich v3 sends a stored -1 as it is.
+    rating: int | None = None
 
     model_config = ConfigDict(populate_by_name=True)
 
@@ -223,6 +226,22 @@ class Asset(BaseModel):
     @property
     def is_live_photo(self) -> bool:
         return self.live_photo_video_id is not None
+
+    @property
+    def rating(self) -> int | None:
+        """The owner's star rating from Immich: 1 to 5, -1 when rejected, None when unrated."""
+        return self.exif_info.rating if self.exif_info is not None else None
+
+    # WHY: five stars is the owner's strongest mark, so it is a favourite everywhere a
+    # favourite is special (always kept, ranked first), without teaching each rule a rating.
+    # A rejection is the opposite mark, so a rejected picture is never kept as a favourite.
+    @model_validator(mode="after")
+    def rating_marks_the_favourite(self) -> Asset:
+        if self.rating == 5:
+            self.is_favorite = True
+        elif self.rating == -1:
+            self.is_favorite = False
+        return self
 
     # WHY: Immich returns null for width/height on some assets (live photo
     # video components). Pydantic rejects None for int fields — coerce to 0.

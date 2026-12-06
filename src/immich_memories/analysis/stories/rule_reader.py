@@ -18,6 +18,7 @@ from immich_memories.analysis.audience.shareability import (
     owner_cleared_ids,
 )
 from immich_memories.analysis.clips.budget import NOMINAL_STILL_SECONDS
+from immich_memories.analysis.corpus.asset_merit import is_rejected
 from immich_memories.analysis.facts.clip_frames import CLIP_FRAMES_HEAD, SUBJECT_OFTEN_MISSING
 from immich_memories.analysis.facts.standing_facts import (
     carries_nothing,
@@ -732,7 +733,12 @@ class RuleStructureReader:
     def standing(self, asset_id: str) -> int:
         asset = self.source.assets[asset_id]
         required = getattr(self.source, "owner_required_asset_ids", ())
-        if asset.is_favorite or asset_id in required:
+        if asset_id in required:
+            return 2
+        # A picture the owner rejected stands like junk: it fills only a gap nothing else can.
+        if is_rejected(asset):
+            return 0
+        if asset.is_favorite:
             return 2
         heads = self._heads_of(asset_id)
         line = self.source.annotations.get(asset_id, "")

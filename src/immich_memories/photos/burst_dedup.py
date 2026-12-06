@@ -30,6 +30,8 @@ class PhotoCandidate:
     thumbnail_hash: str | None
     score: float = 0.0
     is_favorite: bool = False
+    # The owner's Immich rating: 1 to 5, -1 when rejected, None when unrated.
+    rating: int | None = None
 
 
 def drop_burst_duplicates(
@@ -50,7 +52,7 @@ def drop_burst_duplicates(
     assumed -- a missing thumbnail says nothing about the picture.
 
     Best means the owner's mark first, then score. A burst that contains the
-    starred frame keeps that frame, whatever the sharper ones measure.
+    starred or highest-rated frame keeps that frame, whatever the sharper ones measure.
     """
     if not photos:
         return []

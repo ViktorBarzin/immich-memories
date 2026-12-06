@@ -532,6 +532,7 @@ class UnitBuilder:
                 thumbnail_hash=None if u["kind"] == "video" else self._thumb_hash(u["asset_id"]),
                 score=self.quality(u["asset_id"]),
                 is_favorite=bool(u["favourite"]),
+                rating=getattr(self._assets.get(u["asset_id"]), "rating", None),
             )
             for u in units
         ]
