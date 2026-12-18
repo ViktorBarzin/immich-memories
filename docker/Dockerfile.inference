@@ -16,7 +16,7 @@
 ARG DEVICE=cpu
 # WHY digests: a mutable tag is a supply-chain hole, and the app image pins the
 # same python base — bump the two together.
-ARG PYTHON_BASE=python:3.11-slim@sha256:b1b81d67b8df73bf6067191790c233ef9e598b863fc1ccf447956138ca466d99
+ARG PYTHON_BASE=python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
 # Must provide CUDA 12 and cuDNN 9: that is what the onnxruntime-gpu wheels are
 # built against.
 ARG CUDA_BASE=nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04@sha256:ac55d124da4882b497f732d8dfd9a702d5447a5f29d08d56da6f64f0a1eb34bc
