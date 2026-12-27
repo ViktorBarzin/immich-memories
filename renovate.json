@@ -2,7 +2,6 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    ":dependencyDashboard",
     ":semanticCommits",
     "helpers:pinGitHubActionDigests"
   ],
@@ -35,9 +34,9 @@
   },
   "packageRules": [
     {
-      "description": "Majors wait for an explicit tick on the dependency dashboard — this repo pins on purpose",
+      "description": "Majors come as their own pull request and wait for a human merge (automerge is off repo-wide), because this repo pins on purpose",
       "matchUpdateTypes": ["major"],
-      "dependencyDashboardApproval": true
+      "automerge": false
     },
     {
       "description": "Action digests move together; the # vN comment is kept in sync",
