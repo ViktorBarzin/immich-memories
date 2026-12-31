@@ -16,7 +16,7 @@
 ARG DEVICE=cpu
 # WHY digests: a mutable tag is a supply-chain hole, and the app image pins the
 # same python base — bump the two together.
-ARG PYTHON_BASE=python:3.11-slim@sha256:b1b81d67b8df73bf6067191790c233ef9e598b863fc1ccf447956138ca466d99
+ARG PYTHON_BASE=python:3.11-slim@sha256:460ebf263e489b10d56154d7e3f4380623a3dbbb28c1c71d49a0a9766864801d
 # Must provide CUDA 12 and cuDNN 9: that is what the onnxruntime-gpu wheels are
 # built against.
 ARG CUDA_BASE=nvidia/cuda:12.8.1-cudnn-runtime-ubuntu24.04@sha256:ac55d124da4882b497f732d8dfd9a702d5447a5f29d08d56da6f64f0a1eb34bc
@@ -28,7 +28,7 @@ FROM ${CAPTION_RUNTIME} AS caption-runtime
 # The web client (#1580): not committed, and every wheel of the app carries it
 # (hatch_build.py refuses one without it), so this image builds it from web/ as well.
 # WHY: pinned to digest, like every base image here.
-FROM node:26-slim@sha256:ec7758ee051e457b468b32bde57b0879010b325bb9862718e9615225ce4aaae1 AS web-client
+FROM node:26-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS web-client
 WORKDIR /build/web
 COPY web/package.json web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
